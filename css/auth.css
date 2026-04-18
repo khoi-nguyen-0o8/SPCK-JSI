@@ -1,0 +1,115 @@
+/* auth.css */
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: url('https://png.pngtree.com/background/20240622/original/pngtree-clothing-for-men-on-the-wooden-floor-formal-outfit-pocket-photo-picture-image_9453848.jpg') no-repeat center center/cover;
+  min-height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+  padding: 20px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 380px; /* Thu gọn chiều rộng một chút */
+}
+
+.box {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.7); 
+  padding: 30px 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo img {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Tối ưu ô nhập liệu */
+.form-group {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 15px;
+  margin-bottom: 18px !important;
+  transition: 0.3s;
+}
+
+.form-group:focus-within {
+  border-color: #007bff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.form-group input {
+  background: transparent !important;
+  border: none !important;
+  color: white !important;
+  font-size: 0.9rem;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.icon {
+  font-size: 0.9rem;
+  margin-right: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Nút bấm */
+.btn-primary {
+  background: #007bff;
+  border: none;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 5px;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+.btn-outline-danger {
+  border-radius: 10px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  color: white;
+}
+
+.btn-outline-danger:hover {
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.auth-footer {
+  font-size: 0.85rem;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-footer a {
+  color: #00d4ff;
+  text-decoration: none;
+  font-weight: 600;
+}
