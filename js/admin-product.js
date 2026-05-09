@@ -1,75 +1,85 @@
-import { db } from "./firebase-config.js";
-import { collection, addDoc, getDocs, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { db } from "./firebase-config.js"; 
+import { collection, addDoc, getDocs, deleteDoc, doc, updateDoc, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-const productsBody = document.getElementById("productsBody");
 const productForm = document.getElementById("productForm");
-const productModal = new bootstrap.Modal(document.getElementById("productModal"));
+const productsBody = document.getElementById("productsBody");
+const productIdInput = document.getElementById("productId");
 
-// Thêm lại hàm này ở đầu file
-function getCategoryName(cat) {
-    const categories = {
-        "shirt": "Áo Nam/Nữ",
-        "pants": "Quần",
-        "acc": "Phụ kiện",
-        "shoes": "Giày dép"
-    };
-    return categories[cat] || "Chưa phân loại";
-}
-
-// Trong hàm renderProducts(), sửa dòng này:
-<td>${getCategoryName(p.category)}</td>
-
-// Lấy danh sách sản phẩm từ Firebase
 async function renderProducts() {
-    productsBody.innerHTML = `<tr><td colspan="6" class="text-center">Đang tải dữ liệu từ Firebase...</td></tr>`;
-    
-    const querySnapshot = await getDocs(collection(db, "products"));
-    productsBody.innerHTML = "";
-    
-    querySnapshot.forEach((docSnap, index) => {
-        const p = docSnap.data();
-        const id = docSnap.id;
-        productsBody.innerHTML += `
-            <tr>
-                <td>${index + 1}</td>
-                <td><img src="${p.image}" alt="${p.name}" width="60" style="border-radius:5px;"></td>
-                <td>${p.name}</td>
-                <td>${Number(p.price).toLocaleString()}đ</td>
+    try {
+        const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+        const querySnapshot = await getDocs(q);
+        productsBody.innerHTML = "";
+        let stt = 1;
+        querySnapshot.forEach((docData) => {
+            const p = docData.data();
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${stt++}</td>
+                <td><img src="${p.image}" class="product-img" style="width:50px;height:50px;object-fit:cover;"></td>
+                <td><span class="fw-bold">${p.name}</span></td>
+                <td><span class="text-danger fw-bold">${Number(p.price).toLocaleString()}đ</span></td>
                 <td>${p.category}</td>
                 <td>
-                    <button class="btn btn-sm btn-danger" onclick="deleteProduct('${id}')">Xóa</button>
-                </td>
-            </tr>`;
-    });
+                    <button class="btn btn-sm btn-primary me-1" onclick="prepareEdit('${docData.id}', '${p.name}', ${p.price}, '${p.category}')">Sửa</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteProduct('${docData.id}')">Xóa</button>
+                </td>`;
+            productsBody.appendChild(tr);
+        });
+    } catch (error) { console.error(error); }
 }
 
-// Xử lý Thêm sản phẩm
-productForm.addEventListener("submit", async (e) => {
+productForm.onsubmit = async (e) => {
     e.preventDefault();
-    const productData = {
-        name: document.getElementById("productName").value,
-        price: Number(document.getElementById("productPrice").value),
-        image: document.getElementById("productImage").value,
-        category: document.getElementById("productCategory").value,
-        createdAt: new Date()
-    };
-
+    const btnSave = document.getElementById("btnSave");
+    const id = productIdInput.value;
+    const file = document.getElementById("productImage").files[0];
+    btnSave.disabled = true;
     try {
-        await addDoc(collection(db, "products"), productData);
+        let imageUrl = "";
+        if (file) { imageUrl = await uploadToCloudinary(file); }
+        const productData = {
+            name: document.getElementById("productName").value,
+            price: Number(document.getElementById("productPrice").value),
+            category: document.getElementById("productCategory").value,
+            updatedAt: serverTimestamp()
+        };
+        if (id) {
+            if (imageUrl) productData.image = imageUrl;
+            await updateDoc(doc(db, "products", id), productData);
+        } else {
+            productData.image = imageUrl;
+            productData.createdAt = serverTimestamp();
+            await addDoc(collection(db, "products"), productData);
+        }
+        bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
         productForm.reset();
-        productModal.hide();
-        renderProducts(); // Tải lại danh sách
-    } catch (error) {
-        alert("Lỗi khi lưu Firebase: " + error.message);
-    }
-});
+        renderProducts();
+    } catch (error) { alert(error.message); }
+    finally { btnSave.disabled = false; }
+};
 
-// Xử lý Xóa sản phẩm trên Firebase
+async function uploadToCloudinary(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "nguyen");
+    const res = await fetch("https://api.cloudinary.com/v1_1/dllpwyyrp/image/upload", { method: "POST", body: formData });
+    const data = await res.json();
+    return data.secure_url;
+}
+
+window.prepareEdit = (id, name, price, category) => {
+    productIdInput.value = id;
+    document.getElementById("productName").value = name;
+    document.getElementById("productPrice").value = price;
+    document.getElementById("productCategory").value = category;
+    new bootstrap.Modal(document.getElementById('productModal')).show();
+};
+
 window.deleteProduct = async (id) => {
-    if (confirm("Bạn có chắc muốn xóa sản phẩm này trên hệ thống?")) {
+    if (confirm("Xóa sản phẩm này?")) {
         await deleteDoc(doc(db, "products", id));
         renderProducts();
     }
 };
-
 renderProducts();

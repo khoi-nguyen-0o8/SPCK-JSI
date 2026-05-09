@@ -1,157 +1,191 @@
-/* --- GOOGLE FONTS --- */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
+/* --- BIẾN TOÀN CỤC & CẤU HÌNH CHUNG --- */
 :root {
-    --primary-color: #000000;
-    --text-muted: #666666;
-    --bg-light: #f9f9f9;
+    --primary-black: #000000;
+    --accent-red: #d9534f;
+    --light-gray: #f8f8f8;
+    --text-main: #222222;
+    --text-muted: #888888;
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 body {
     font-family: 'Montserrat', sans-serif;
-    background-color: #fff;
-    color: #333;
-    margin: 0;
-    padding: 0;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* --- HERO BANNER (Giữ phong cách hiện đại) --- */
-.hero-banner {
+/* --- NAVIGATION & LOGO --- */
+.navbar {
+    transition: var(--transition-smooth);
+    padding: 15px 0;
+}
+
+.navbar-brand span {
+    font-size: 1.5rem;
+    color: var(--primary-black);
+}
+
+.nav-link {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--primary-black) !important;
+    transform: translateY(-2px);
+}
+
+/* --- BỘ LỌC SẢN PHẨM (FILTER) --- */
+.filter-group .btn {
+    border-width: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: var(--primary-black) !important;
+    color: #fff !important;
+    border-color: var(--primary-black) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* --- KHUNG SẢN PHẨM (PRODUCT CARD) --- */
+.product-card {
     position: relative;
-    min-height: 75vh;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.banner-overlay {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.25);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: #fff;
-}
-
-/* --- LAYOUT SẢN PHẨM --- */
-#product-list {
-    padding-top: 20px;
-}
-
-/* --- KHUNG SẢN PHẨM PHONG CÁCH 160STORE --- */
-.product-item {
-    margin-bottom: 40px;
-    transition: all 0.3s ease;
     background: #fff;
+    border-radius: 0; /* Giữ vuông vức cho sang trọng */
+    transition: var(--transition-smooth);
+    margin-bottom: 20px;
 }
 
-/* 1. Ảnh sản phẩm */
-.product-img {
-    display: block;
-    width: 100%;
+/* Hiệu ứng ảnh sản phẩm */
+.product-img-wrapper {
     position: relative;
-    padding-bottom: 125%; /* Tỉ lệ 4:5 chuẩn thời trang */
+    aspect-ratio: 3/4; /* Tỷ lệ chuẩn ảnh mẫu thời trang */
+    background: var(--light-gray);
     overflow: hidden;
-    background-color: var(--bg-light);
-    border-radius: 4px; /* Bo góc cực nhẹ */
 }
 
-.product-img img {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     transition: transform 0.8s ease;
 }
 
-.product-item:hover .product-img img {
-    transform: scale(1.05);
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.1);
 }
 
-/* 2. Thông tin sản phẩm */
-.product-info {
-    padding: 12px 0;
+/* Overlay khi di chuột vào - Nút thêm giỏ hàng */
+.overlay-actions {
+    position: absolute;
+    bottom: -60px; /* Ẩn dưới */
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(transparent, rgba(0,0,0,0.05));
 }
 
-/* Tên sản phẩm - Chữ mỏng, không gạch chân */
-.product-name {
-    font-size: 14px;
+.product-card:hover .overlay-actions {
+    bottom: 0;
+}
+
+.btn-add-cart {
+    background: var(--primary-black);
+    color: #fff;
+    border: none;
+    width: 80%;
+    padding: 10px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+.btn-add-cart:hover {
+    background: #333;
+    letter-spacing: 2px;
+}
+
+/* Chi tiết văn bản sản phẩm */
+.product-details {
+    padding: 15px 5px;
+}
+
+.category-text {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.product-title {
+    font-size: 0.9rem;
     font-weight: 500;
-    margin: 0 0 8px 0;
-    line-height: 1.4;
-    height: 40px; /* Giới hạn độ cao để các ô đều nhau */
+    height: 2.6rem;
     overflow: hidden;
-}
-
-.product-name a {
-    text-decoration: none;
-    color: #333;
+    margin: 5px 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 }
 
-/* Nhãn 'Hàng Mới' - Giống trong hình mẫu */
-.product-badge {
-    margin-bottom: 10px;
-}
-
-.badge-item {
-    display: inline-block;
-    padding: 2px 12px;
-    border: 1px solid #000; /* Viền đen mỏng */
-    border-radius: 20px;
-    font-size: 10px;
+.product-price-new {
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #000;
-    text-transform: uppercase;
+    color: var(--primary-black);
 }
 
-/* 3. Giá và Giỏ hàng trên cùng 1 hàng */
-.product-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 5px;
-}
-
-.product-price {
-    font-size: 15px;
-    font-weight: 700;
-    color: #000;
-}
-
-.add-to-cart-icon {
-    font-size: 18px;
-    color: #333;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.add-to-cart-icon:hover {
-    color: #000;
-    transform: scale(1.1);
-}
-
-/* --- RESPONSIVE --- */
+/* --- RESPONSIVE (DÀNH CHO ĐIỆN THOẠI) --- */
 @media (max-width: 768px) {
-    .product-name {
-        font-size: 13px;
+    .hero-banner h1 {
+        font-size: 2rem !important;
     }
-    .product-price {
-        font-size: 14px;
+    
+    .filter-group {
+        justify-content: center !important;
+    }
+
+    .product-title {
+        font-size: 0.85rem;
+    }
+    
+    /* Trên mobile hiện luôn nút giỏ hàng nhỏ gọn hơn */
+    .overlay-actions {
+        bottom: 5px;
+        background: transparent;
+    }
+    
+    .btn-add-cart {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
-/* --- HIỆU ỨNG ĐƯỜNG KẺ TRANG TRÍ (Tiêu đề) --- */
-.line {
-    background-color: #000;
-    height: 1px;
-    opacity: 0.1;
+/* --- FOOTER TRANG TRÍ LẠI --- */
+footer {
+    border-top: 1px solid #eee;
+    padding: 50px 0 !important;
+}
+
+footer h5 {
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
 }
